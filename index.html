@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoViz — Algorithm Visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    Algo<span class="logo-dot">.</span>Viz
+  </div>
+  <div class="header-badge">DAA — 25CAT-611</div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+  <button id="theme-toggle" class="btn" style="padding:4px 12px;">🌓 Light</button>
+  <span style="font-size:11px;color:var(--muted)">CO1–CO5 Coverage</span>
+</div>
+</div>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <span class="sidebar-label">Sorting  · CO1</span>
+      <button class="algo-btn active" data-cat="sort" data-algo="bubble" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-sort">▤</div>
+        Bubble Sort
+        <span class="complexity-badge">O(n²)</span>
+      </button>
+      <button class="algo-btn" data-cat="sort" data-algo="quick" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-sort">⚡</div>
+        Quick Sort
+        <span class="complexity-badge">O(n log n)</span>
+      </button>
+      <button class="algo-btn" data-cat="sort" data-algo="merge" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-sort">⊞</div>
+        Merge Sort
+        <span class="complexity-badge">O(n log n)</span>
+      </button>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Searching  · CO1–CO2</span>
+      <button class="algo-btn" data-cat="search" data-algo="linear" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-search">→</div>
+        Linear Search
+        <span class="complexity-badge">O(n)</span>
+      </button>
+      <button class="algo-btn" data-cat="search" data-algo="binary" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-search">⟨⟩</div>
+        Binary Search
+        <span class="complexity-badge">O(log n)</span>
+      </button>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Graph  · CO3–CO5</span>
+      <button class="algo-btn" data-cat="graph" data-algo="bfs" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-graph">◎</div>
+        BFS
+        <span class="complexity-badge">O(V+E)</span>
+      </button>
+      <button class="algo-btn" data-cat="graph" data-algo="dfs" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-graph">↧</div>
+        DFS
+        <span class="complexity-badge">O(V+E)</span>
+      </button>
+      <button class="algo-btn" data-cat="graph" data-algo="dijkstra" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-graph">◈</div>
+        Dijkstra
+        <span class="complexity-badge">O(E log V)</span>
+      </button>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Greedy  · CO4</span>
+      <button class="algo-btn" data-cat="greedy" data-algo="kruskal" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-greedy">⬡</div>
+        Kruskal's
+        <span class="complexity-badge">O(E log E)</span>
+      </button>
+      <button class="algo-btn" data-cat="greedy" data-algo="prim" onclick="selectAlgo(this)">
+        <div class="algo-icon icon-greedy">⬡</div>
+        Prim's
+        <span class="complexity-badge">O(E log V)</span>
+      </button>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Analysis · CO2</span>
+      <button class="algo-btn" data-cat="info" data-algo="complexity" onclick="selectAlgo(this)">
+        <div class="algo-icon" style="background:rgba(255,110,124,0.15);color:var(--accent2)">∑</div>
+        Complexity
+        <span class="complexity-badge">Big-O</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main" id="main-content">
+
+    <!-- SORT VIEW -->
+    <div id="view-sort" class="view active">
+      <div class="viz-panel">
+        <div class="viz-panel-header">
+          <div class="viz-title">
+            <span id="sort-algo-title">Bubble Sort</span>
+            <span id="sort-complexity">O(n²)</span>
+          </div>
+          <div class="controls-row">
+            <label class="ctrl-label">Array</label>
+            <input type="text" id="sort-input" value="64,34,25,12,22,11,90,47" style="width:220px" placeholder="comma-separated numbers">
+            <div class="range-wrap">
+              <label class="ctrl-label">Speed</label>
+              <input type="range" id="sort-speed" min="60" max="920" value="500" step="40">
+            </div>
+            <button class="btn btn-run" data-cat="sort" id="btn-sort-run" onclick="runSort()">▶ Run</button>
+            <button class="btn" onclick="resetSort()">↺</button>
+          </div>
+        </div>
+        <div class="viz-body">
+          <div class="bar-stage" id="bar-stage"></div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#7c6eff"></div> Default</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ffb86e"></div> Comparing</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ff6e7c"></div> Swapping</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6effb8"></div> Sorted</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6edbff"></div> Pivot</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ff6e7c"></div> Merge</div>
+        </div>
+        <div class="status-bar">
+          <div class="status-icon" id="sort-status-icon"></div>
+          <div class="status-text" id="sort-status">Select an algorithm from the sidebar and press Run.</div>
+          <div class="stat-chips" id="sort-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH VIEW -->
+    <div id="view-search" class="view">
+      <div class="viz-panel">
+        <div class="viz-panel-header">
+          <div class="viz-title">
+            <span id="search-algo-title">Linear Search</span>
+            <span id="search-complexity">O(n)</span>
+          </div>
+          <div class="controls-row">
+            <label class="ctrl-label">Array</label>
+            <input type="text" id="search-input" value="3,7,11,15,20,28,34,42,55,68,79" style="width:240px">
+            <label class="ctrl-label">Target</label>
+            <input type="number" id="search-target" value="34" style="width:70px">
+            <div class="range-wrap">
+              <label class="ctrl-label">Speed</label>
+              <input type="range" id="search-speed" min="120" max="920" value="550" step="40">
+            </div>
+            <button class="btn btn-run" data-cat="search" id="btn-search-run" onclick="runSearch()">▶ Run</button>
+            <button class="btn" onclick="resetSearch()">↺</button>
+          </div>
+        </div>
+        <div class="viz-body">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:12px" id="search-hint">
+            Binary Search requires a sorted array. Array will be auto-sorted if needed.
+          </div>
+          <div class="search-stage" id="search-stage"></div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#16161f;border:1px solid #2a2a3a"></div> Unchecked</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ffb86e"></div> Checking</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#3a2020"></div> Eliminated</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6effb8"></div> Found</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#7c6eff"></div> Boundary</div>
+        </div>
+        <div class="status-bar">
+          <div class="status-icon" id="search-status-icon"></div>
+          <div class="status-text" id="search-status">Enter array and target value, then press Run.</div>
+          <div class="stat-chips" id="search-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPH VIEW -->
+    <div id="view-graph" class="view">
+      <div class="viz-panel">
+        <div class="viz-panel-header">
+          <div class="viz-title">
+            <span id="graph-algo-title">BFS</span>
+            <span id="graph-complexity">O(V+E)</span>
+          </div>
+          <div class="controls-row">
+            <label class="ctrl-label">Start Node</label>
+            <select id="graph-start">
+              <option value="0">A</option><option value="1">B</option>
+              <option value="2">C</option><option value="3">D</option>
+              <option value="4">E</option><option value="5">F</option>
+            </select>
+            <div class="range-wrap">
+              <label class="ctrl-label">Speed</label>
+              <input type="range" id="graph-speed" min="120" max="920" value="550" step="40">
+            </div>
+            <button class="btn btn-run" data-cat="graph" id="btn-graph-run" onclick="runGraph()">▶ Run</button>
+            <button class="btn" onclick="resetGraph()">↺</button>
+          </div>
+        </div>
+        <div class="viz-body" style="padding:12px;position:relative">
+          <canvas id="graph-canvas" height="280"></canvas>
+          <div class="graph-tooltip" id="graph-tooltip"></div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#7c6eff;opacity:.3"></div> Unvisited</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ffb86e"></div> In Queue/Stack</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6effb8"></div> Visited</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ff6e7c"></div> Current</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6edbff"></div> Shortest path</div>
+        </div>
+        <div class="status-bar">
+          <div class="status-icon" id="graph-status-icon"></div>
+          <div class="status-text" id="graph-status">Select start node and press Run.</div>
+          <div class="stat-chips" id="graph-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GREEDY VIEW -->
+    <div id="view-greedy" class="view">
+      <div class="viz-panel">
+        <div class="viz-panel-header">
+          <div class="viz-title">
+            <span id="mst-algo-title">Kruskal's Algorithm</span>
+            <span id="mst-complexity">O(E log E)</span>
+          </div>
+          <div class="controls-row">
+            <div class="range-wrap">
+              <label class="ctrl-label">Speed</label>
+              <input type="range" id="mst-speed" min="200" max="1200" value="700" step="100">
+            </div>
+            <button class="btn btn-run" data-cat="greedy" id="btn-mst-run" onclick="runMST()">▶ Run</button>
+            <button class="btn" onclick="resetMST()">↺</button>
+          </div>
+        </div>
+        <div class="viz-body" style="padding:12px">
+          <canvas id="mst-canvas" height="280"></canvas>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#2a2a3a"></div> Default edge</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ffb86e"></div> Considering</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#6effb8"></div> MST edge added</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ff6e7c"></div> Rejected (cycle)</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#ffb86e"></div> Current node (Prim)</div>
+        </div>
+        <div class="status-bar">
+          <div class="status-icon" id="mst-status-icon"></div>
+          <div class="status-text" id="mst-status">Press Run to build the Minimum Spanning Tree.</div>
+          <div class="stat-chips" id="mst-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLEXITY VIEW -->
+    <div id="view-complexity" class="view">
+      <div class="complexity-grid" id="complexity-grid"></div>
+      <div class="chart-panel">
+        <h3>Growth Rate Comparison (operations vs input size n)</h3>
+        <div style="position:relative;height:280px">
+          <canvas id="cplx-chart"></canvas>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:10px;color:var(--muted)">
+          <span style="color:#6effb8">● O(1)</span>
+          <span style="color:#6edbff">● O(log n)</span>
+          <span style="color:#7c6eff">● O(n)</span>
+          <span style="color:#ffb86e">● O(n log n)</span>
+          <span style="color:#ff6e7c">● O(n²)</span>
+          <span style="color:#ff3a5c">● O(2ⁿ)</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<script src="script.js"></script>
+</body>
+</html>
